@@ -20,12 +20,27 @@ Eight constructed A/B pairs (16 fictional records). Both groups have exactly fou
 
 Compare a spending rule (select if spending_units is at least 60) to a reference-label oracle (select exactly when the fixture's reference label is 1). The oracle is an explanatory upper-bound comparison; it reads ground truth by construction and is not a trained or deployable model. The threshold and values were designed for an illustrative contrast, not estimated from a population.
 
-Run from the repository root:
+## Running the lab
+
+First follow the [complete project setup instructions](../README.md#quick-start) for macOS/Linux or Windows. They include prerequisites, cloning or ZIP download, checking the current directory, and troubleshooting. You must run the following commands from the **repository root** (the folder containing `README.md` and `experiments/`), not your home directory or the `experiments/` subfolder.
+
+### macOS / Linux
 
 ```sh
 python3 experiments/evaluate_proxy.py
 python3 -m unittest discover -s experiments -p 'test_*.py' -v
 ```
+
+### Windows PowerShell
+
+```powershell
+py -3 experiments/evaluate_proxy.py
+py -3 -m unittest discover -s experiments -p 'test_*.py' -v
+```
+
+If Python is installed via a different Windows launcher, use `python` instead of `py -3` after confirming it is Python 3.9 or newer.
+
+The default run reports selection rates of 62.5% and 12.5% for synthetic groups A and B under the spending-proxy rule, and 50% for each under the reference oracle. The test suite should print `Ran 6 tests` and `OK`.
 
 An alternate illustrative threshold can be supplied with `--threshold`. Threshold changes are not clinical recommendations. Do not replace the synthetic CSV with actual patient information in this repository.
 
