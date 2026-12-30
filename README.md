@@ -77,14 +77,133 @@ This conceptual pathway identifies points at which risk can enter a system. It i
 
 ## Quick start
 
-The Python lab requires Python 3.9+ and only the standard library. It illustrates proxy choice using deliberately constructed fictional records and arbitrary units. No external API or dataset is accessed.
+The Python lab requires Python 3.9 or newer and only the standard library. Git is needed for the cloning method below; alternatively, use the ZIP download method. No package installation, API keys, paid services, or patient data are needed.
+
+**Important:** The files live inside this GitHub repository. Download the repository to your computer and change into its root directory before running the Python commands. Running the Python commands from your home directory will cause a file-not-found error.
+
+### macOS (Terminal) or Linux (shell)
+
+**1. Check prerequisites**
+
+```sh
+git --version
+python3 --version
+```
+
+**2. Clone the repository and enter the project folder** (first-time setup)
+
+```sh
+cd ~
+git clone https://github.com/CybersecurityMom/algorithmic-bias-substance-use-and-healthcare.git
+cd algorithmic-bias-substance-use-and-healthcare
+```
+
+If you already cloned it elsewhere, change into that existing project folder instead; do not clone again. For example, if you cloned into Documents, run `cd ~/Documents/algorithmic-bias-substance-use-and-healthcare`. To update an existing clone with no conflicting local edits, run `git pull --ff-only` from inside that folder.
+
+**3. Verify your location**
+
+```sh
+pwd
+ls
+```
+
+You should see `README.md`, `experiments`, `methodology`, and `research` in the current folder.
+
+**4. Run the experiment**
 
 ```sh
 python3 experiments/evaluate_proxy.py
+```
+
+**5. Run the automated tests**
+
+```sh
 python3 -m unittest discover -s experiments -p 'test_*.py' -v
 ```
 
-Compare the results for each simulated access group and against the synthetic reference label. The lab is about evaluating an abstract allocation rule; it is not a clinical screening, prescribing, diagnosis, triage, or treatment tool.
+### Windows (PowerShell)
+
+Open PowerShell or the PowerShell profile in Windows Terminal.
+
+**1. Check prerequisites**
+
+```powershell
+git --version
+py -3 --version
+```
+
+If `py` is not recognized but `python --version` reports Python 3.9 or newer, use `python` instead of `py -3` in every command below.
+
+**2. Clone and enter the project folder** (first-time setup)
+
+```powershell
+Set-Location $HOME
+git clone https://github.com/CybersecurityMom/algorithmic-bias-substance-use-and-healthcare.git
+Set-Location .\algorithmic-bias-substance-use-and-healthcare
+```
+
+If you already cloned the repository elsewhere, use `Set-Location` with your existing project path instead. To update an existing clone with no conflicting local edits, run `git pull --ff-only` inside the project.
+
+**3. Verify your location**
+
+```powershell
+Get-Location
+Get-ChildItem
+```
+
+Look for `README.md`, `experiments`, `methodology`, and `research`.
+
+**4. Run the experiment**
+
+```powershell
+py -3 experiments/evaluate_proxy.py
+```
+
+**5. Run the automated tests**
+
+```powershell
+py -3 -m unittest discover -s experiments -p 'test_*.py' -v
+```
+
+### Alternative if Git is not installed
+
+On the [repository page](https://github.com/CybersecurityMom/algorithmic-bias-substance-use-and-healthcare), choose **Code → Download ZIP**. Extract the ZIP completely. Open Terminal or PowerShell in the extracted project folder (typically named `algorithmic-bias-substance-use-and-healthcare-main`), verify the files using the appropriate location commands above, then run Steps 4 and 5 for your operating system. Do not run the files from inside the compressed archive.
+
+For prerequisites, use the official [Python downloads](https://www.python.org/downloads/) and [Git downloads](https://git-scm.com/downloads).
+
+### Expected output
+
+The default synthetic experiment produces these headline results:
+
+| Measure | Spending proxy | Reference-label oracle |
+|---|---:|---:|
+| Group A selection | 62.5% | 50.0% |
+| Group B selection | 12.5% | 50.0% |
+| A minus B selection | +50.0 percentage points | 0.0 percentage points |
+| A minus B recall | +75.0 percentage points | 0.0 percentage points |
+| Matched pair disagreement | 4/8 | 0/8 |
+
+The test suite should conclude with:
+
+```text
+Ran 6 tests ...
+OK
+```
+
+The elapsed time may vary. See [full observed results](experiments/results.md) for the confusion matrices and metrics.
+
+### Troubleshooting
+
+| Error | What to check |
+|---|---|
+| Can't open file or No such file or directory | Confirm the repository is downloaded and you are in its root folder. Run the location and listing commands in Step 3. |
+| ImportError: Start directory is not importable: 'experiments' | Verify that the `experiments` directory appears in the listing. Change into the repository root and use the exact test command. |
+| Destination path already exists | You already have a folder with that name. Enter the existing clone rather than cloning over it. Do not delete local changes. |
+| Git command not found | Install Git using its official site or use Download ZIP. |
+| Python command not found or wrong version | Install Python 3.9+ and reopen the terminal. On Windows try `py -3` or `python`; on macOS/Linux use `python3`. |
+| Tests run but report a failure | Copy the entire output, note the Python version, and check that the original synthetic fixture and scripts were not modified. |
+
+Compare the results for each simulated access group against the synthetic reference label. This lab evaluates an abstract allocation rule; it is not a clinical screening, prescribing, diagnosis, triage, or treatment tool.
 
 ## Scope and research integrity
 
