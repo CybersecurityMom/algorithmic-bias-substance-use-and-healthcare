@@ -52,6 +52,10 @@ Ran 6 tests in 0.002s
 OK
 ```
 
+## Author reproduction on macOS
+
+On December 29, 2026, Aqueelah Emanuel ran the experiment from a locally cloned repository on her Mac using Python 3.15.3. The reported metrics matched the original execution, and the separately run test suite reported six passing tests in 0.001 seconds. The [execution evidence](../evidence/README.md) contains the supplied screenshots, with descriptions and their integrity hashes. The screenshot of the test run shows all six individual tests marked `ok`; the final `OK` is visible in the supplied terminal transcript but cropped from the screenshot.
+
 ## Limits
 
 The perfect oracle result is tautological rather than learned prediction. There is no model training, random sampling, patient data, statistical inference, clinical validation, or reverse engineering of NarxCare. Real outcomes and unfairness cannot be inferred from an intentionally constructed tiny sample. Results may change when the arbitrary threshold or fixture changes. No claim is made that spending is the only possible source of inequity.

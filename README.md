@@ -72,6 +72,7 @@ This conceptual pathway identifies points at which risk can enter a system. It i
 | [Python evaluator](experiments/evaluate_proxy.py) | Deterministic comparison of two illustrative allocation rules |
 | [Test suite](experiments/test_evaluate_proxy.py) | Automated checks of inputs, metrics and counterfactual behavior |
 | [Lab results](experiments/results.md) | Observed output and limits of the synthetic demonstration |
+| [Execution evidence](evidence/README.md) | Original terminal screenshots from a successful macOS reproduction, with evidence descriptions |
 | [Change history](CHANGELOG.md) | Project evolution |
 | [Rights and usage](LICENSE) | Rights reserved for original repository materials |
 
